@@ -7982,8 +7982,8 @@ export const SPECIAL_FLOWERS: Record<string, FlowerData> = {
   },
   "5-15": {
     "id": "5-15",
-    "name": "カンパニュラ（風鈴草・ツリガネソウ）",
-    "reading": "かんぱにゅら",
+    "name": "カンタベリー・ベル（カンパニュラ）",
+    "reading": "かんたべりーべる・かんぱにゅら",
     "scientificName": "Campanula medium",
     "month": 5,
     "day": 15,

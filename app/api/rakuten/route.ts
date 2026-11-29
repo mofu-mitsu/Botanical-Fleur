@@ -63,6 +63,8 @@ export async function GET(request: NextRequest) {
         let searchQueriesToTry: string[];
         if (kw.includes('クレマチス')) {
           searchQueriesToTry = ['クレマチス スイセイ2号', 'クレマチス 彗星2号', `${kw} 花`, kw];
+        } else if (kw.includes('カンタベリー')) {
+          searchQueriesToTry = [`${kw} 花`, 'カンパニュラ 花', 'カンタベリーベル', 'カンパニュラ'];
         } else if (kw === 'ナシ' || kw === 'なし') {
           searchQueriesToTry = ['梨 苗木', '梨 花', 'ナシ 苗'];
         } else {
