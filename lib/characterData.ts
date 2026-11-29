@@ -3443,7 +3443,7 @@ export const CHARACTERS_MAP: Record<string, CharacterProfile[]> = {
       "day": 30,
       "flowerName": "エキザカム",
       "mbti": "ENFJ",
-      "socionics": "EIE",
+      "socionics": "LSE",
       "enneagram": "1w2",
       "motif": "おたまじゃくし",
       "dialogueBadge": "三つ子長男・しっかり者",

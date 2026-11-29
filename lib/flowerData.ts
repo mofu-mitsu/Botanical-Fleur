@@ -5912,18 +5912,21 @@ export const SPECIAL_FLOWERS: Record<string, FlowerData> = {
   },
   "5-30": {
     "id": "5-30",
-    "name": "エキザカム＆アマリリス",
-    "reading": "えきざかむ・あまりりす",
-    "scientificName": "Exacum affine / Hippeastrum",
+    "name": "エキザカム＆アマリリス＆ペラルゴニウム",
+    "reading": "えきざかむ・あまりりす・ぺらるごにうむ",
+    "scientificName": "Exacum affine / Hippeastrum / Pelargonium",
     "month": 5,
     "day": 30,
     "meanings": [
       "愛のささやき",
       "あなたを愛します",
       "誇り",
-      "輝くばかりの美しさ"
+      "輝くばかりの美しさ",
+      "尊敬",
+      "信頼",
+      "真の友情"
     ],
-    "description": "初夏に青紫色の愛らしい小花と黄金の葯（やく）のコントラストを放つエキザカムと、堂々たる大輪を誇るアマリリス。可憐な愛のささやきと誇り高き美しさが競演します。",
+    "description": "初夏に青紫色の愛らしい小花と黄金の葯（やく）のコントラストを放つエキザカム、堂々たる大輪を誇るアマリリス、そして優雅で華やかな花姿のペラルゴニウム。可憐な愛のささやき・誇り・真の友情が響き合う華やかな誕生花です。",
     "category": "花",
     "svgType": "amaryllis",
     "flowerColor": "#8b5cf6",
