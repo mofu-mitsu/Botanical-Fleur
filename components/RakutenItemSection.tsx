@@ -21,6 +21,49 @@ interface RakutenItemSectionProps {
   subFlowerNames?: string[];
 }
 
+const FRUIT_FOOD_MALL_QUERY: Record<string, string> = {
+  'レモン': 'レモン 果物',
+  'ナシ': '梨 フルーツ',
+  'なし': '梨 フルーツ',
+  'リンゴ': 'りんご フルーツ',
+  'ヒメリンゴ': '姫りんご',
+  'さくらんぼ': 'さくらんぼ フルーツ',
+  'モモ': '桃 フルーツ',
+  'スモモ': 'すもも フルーツ',
+  'ブドウ': 'ぶどう フルーツ',
+  'メロン': 'メロン フルーツ',
+  'イチゴ': 'いちご フルーツ',
+  'ワイルドストロベリー': 'ワイルドストロベリー ジャム',
+  'キンカン': 'きんかん 果物',
+  'イチジク': 'いちじく フルーツ',
+  'ザクロ': 'ざくろ フルーツ',
+  'アンズ': 'あんず 果物',
+  'カリン': 'かりん 果実',
+  'ヤマモモ': 'やまもも 果実',
+  'ラズベリー': 'ラズベリー フルーツ',
+  'ブラックベリー': 'ブラックベリー フルーツ',
+  'フェイジョア': 'フェイジョア 果実',
+  'スグリ': 'カシス フルーツ',
+  'びっくりグミ': 'グミの実',
+  'カカオ': 'カカオ チョコレート',
+  'パイナップル': 'パイナップル フルーツ',
+  '文旦': '土佐文旦 果物',
+  'バナナ': 'バナナ フルーツ',
+  'ジューンベリー': 'ジューンベリー ジャム',
+  'ナツメ': 'なつめ ドライフルーツ',
+  'サンザシ': 'さんざし フルーツ',
+  'トマト': 'フルーツトマト',
+  'ナス': 'なす 野菜',
+  'カボチャ': 'かぼちゃ 野菜',
+  'ジャガイモ': 'じゃがいも 野菜',
+  'とうもろこし': 'とうもろこし 野菜',
+  'えんどう豆': 'えんどう豆 食品',
+};
+
+function isFruitOrFood(kw: string): boolean {
+  return !kw.includes('の花') && Boolean(FRUIT_FOOD_MALL_QUERY[kw]);
+}
+
 function extractFlowerKeywords(rawName: string, subNames?: string[]): string[] {
   const result: string[] = [];
   if (rawName.includes('ススキ') && rawName.includes('月見')) {
@@ -70,6 +113,7 @@ export const RakutenItemSection: React.FC<RakutenItemSectionProps> = ({ flowerNa
 
   // デフォルトではメイン花（primaryKeyword）を優先検索し、タブ切替時のみ選択した花名で個別検索
   const activeSearchKeyword = selectedFilter || primaryKeyword;
+  const isFoodActive = isFruitOrFood(activeSearchKeyword);
 
   useEffect(() => {
     let isMounted = true;
@@ -120,30 +164,37 @@ export const RakutenItemSection: React.FC<RakutenItemSectionProps> = ({ flowerNa
               <ShoppingBag className="w-5 h-5 text-emerald-700" />
             </span>
             <h3 className="text-lg sm:text-xl font-bold text-emerald-950">
-              {keywords.length > 1
-                ? `「${keywords.join('」「')}」のお花ギフト & 関連商品`
-                : `「${keywords[0]}」のお花ギフト & 関連商品`}
+              {isFoodActive
+                ? `「${activeSearchKeyword}」の旬のフルーツ・グルメ & ギフト`
+                : keywords.length > 1
+                  ? `「${keywords.join('」「')}」のお花ギフト & 関連商品`
+                  : `「${keywords[0]}」のお花ギフト & 関連商品`}
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-emerald-800/70 mt-1 ml-9">
-            楽天市場で探せる旬のフラワーアレンジメントや鉢植え・ギフト
+            {isFoodActive
+              ? '楽天市場で探せる旬のフルーツ・お取り寄せグルメやスイーツギフト'
+              : '楽天市場で探せる旬のフラワーアレンジメントや鉢植え・ギフト'}
           </p>
         </div>
 
         {/* 楽天市場への直通検索ボタン（複数花の場合はそれぞれのお花ボタンを表示！） */}
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          {keywords.map((kw) => (
-            <a
-              key={kw}
-              href={`https://search.rakuten.co.jp/search/mall/${encodeURIComponent(kw)}/`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-medium text-xs shadow-sm hover:shadow transition-all shrink-0"
-            >
-              <span>楽天市場で「{kw}」を探す</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-          ))}
+          {keywords.map((kw) => {
+            const mallQuery = FRUIT_FOOD_MALL_QUERY[kw] || kw;
+            return (
+              <a
+                key={kw}
+                href={`https://search.rakuten.co.jp/search/mall/${encodeURIComponent(mallQuery)}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-medium text-xs shadow-sm hover:shadow transition-all shrink-0"
+              >
+                <span>楽天市場で「{kw}」を探す</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            );
+          })}
         </div>
       </div>
 

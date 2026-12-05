@@ -23,6 +23,50 @@ function extractKeywords(raw: string): string[] {
   return parts.length > 0 ? Array.from(new Set(parts)) : ['誕生花'];
 }
 
+const FRUIT_FOOD_QUERY_MAP: Record<string, string[]> = {
+  'レモン': ['国産 レモン 果物', 'レモン フルーツ', '瀬戸内 レモン'],
+  'ナシ': ['梨 フルーツ', '和梨 果物', '梨 ギフト'],
+  'なし': ['梨 フルーツ', '和梨 果物', '梨 ギフト'],
+  'リンゴ': ['りんご フルーツ', '青森 りんご 果物', 'りんご ギフト'],
+  'ヒメリンゴ': ['姫りんご 果物', 'アルプス乙女 りんご', '姫りんご'],
+  'さくらんぼ': ['さくらんぼ フルーツ', '佐藤錦 さくらんぼ', 'さくらんぼ ギフト'],
+  'モモ': ['桃 フルーツ', '白桃 果物', '桃 ギフト'],
+  'スモモ': ['すもも フルーツ', 'プラム 果物', 'すもも'],
+  'ブドウ': ['ぶどう フルーツ', 'シャインマスカット ぶどう', 'ぶどう 果物'],
+  'メロン': ['メロン フルーツ', 'マスクメロン 果物', 'メロン ギフト'],
+  'イチゴ': ['いちご フルーツ', 'あまおう いちご', '苺 ギフト'],
+  'ワイルドストロベリー': ['ワイルドストロベリー ジャム', '野いちご ジャム', 'ワイルドストロベリー'],
+  'キンカン': ['きんかん 果物', '完熟金柑 たまたま', '金柑 フルーツ'],
+  'イチジク': ['いちじく フルーツ', '無花果 果物', 'いちじく スイーツ'],
+  'ザクロ': ['ざくろ フルーツ', 'ザクロ ジュース', 'ざくろ 果実'],
+  'アンズ': ['あんず 果物', 'アプリコット ドライフルーツ', 'あんず ジャム'],
+  'カリン': ['かりん 果実', 'カリン 果物', 'かりん はちみつ'],
+  'ヤマモモ': ['やまもも 果実', 'ヤマモモ ジャム', 'やまもも フルーツ'],
+  'ラズベリー': ['ラズベリー フルーツ', '木苺 スイーツ', 'ラズベリー ジャム'],
+  'ブラックベリー': ['ブラックベリー フルーツ', 'ブラックベリー ジャム', 'ブラックベリー'],
+  'フェイジョア': ['フェイジョア 果実', 'フェイジョア フルーツ', 'フェイジョア'],
+  'スグリ': ['赤すぐり フルーツ', 'カシス フルーツ', 'スグリ ジャム'],
+  'びっくりグミ': ['グミの実 果実', 'びっくりグミ', 'グミ ジャム'],
+  'カカオ': ['カカオ チョコレート', 'ハイカカオ チョコ', 'カカオ スイーツ'],
+  'パイナップル': ['パイナップル フルーツ', '沖縄 パイナップル', 'パイナップル 果物'],
+  '文旦': ['土佐文旦 果物', '文旦 フルーツ', '文旦'],
+  'バナナ': ['バナナ フルーツ', 'バナナ スイーツ', '国産 バナナ'],
+  'ジューンベリー': ['ジューンベリー ジャム', 'ジューンベリー 果実', 'ジューンベリー'],
+  'ナツメ': ['なつめ ドライフルーツ', 'なつめ 食べる', 'なつめ 薬膳'],
+  'サンザシ': ['さんざし フルーツ', 'さんざし ドリンク', 'サンザシ 菓子'],
+  'トマト': ['フルーツトマト 野菜', 'トマト 食品', 'ミニトマト'],
+  'ナス': ['なす 野菜', '水なす グルメ', '茄子 食品'],
+  'カボチャ': ['かぼちゃ 野菜', 'かぼちゃ スイーツ', '栗かぼちゃ'],
+  'ジャガイモ': ['じゃがいも 野菜', 'インカのめざめ じゃがいも', '北海道 じゃがいも'],
+  'とうもろこし': ['とうもろこし 野菜', '北海道 とうもろこし', 'スイートコーン'],
+  'えんどう豆': ['えんどう豆 食品', 'スナップえんどう 野菜', 'うぐいす豆'],
+};
+
+function isFruitOrFoodKeyword(kw: string): boolean {
+  if (kw.includes('の花')) return false;
+  return Boolean(FRUIT_FOOD_QUERY_MAP[kw]);
+}
+
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const rawKeyword = searchParams.get('keyword') || '誕生花';
@@ -59,14 +103,14 @@ export async function GET(request: NextRequest) {
       for (const kw of prioritizedKeywords) {
         if (allItems.length > 0) break;
 
-        // 特定の植物名は楽天市場で正確に植物ヒットするよう検索クエリを最適化
+        // 果物・食べ物の誕生花は果物・グルメとして検索（「レモン 花」等で別の園芸品が出るのを防止）
         let searchQueriesToTry: string[];
-        if (kw.includes('クレマチス')) {
+        if (FRUIT_FOOD_QUERY_MAP[kw]) {
+          searchQueriesToTry = FRUIT_FOOD_QUERY_MAP[kw];
+        } else if (kw.includes('クレマチス')) {
           searchQueriesToTry = ['クレマチス スイセイ2号', 'クレマチス 彗星2号', `${kw} 花`, kw];
         } else if (kw.includes('カンタベリー')) {
           searchQueriesToTry = [`${kw} 花`, 'カンパニュラ 花', 'カンタベリーベル', 'カンパニュラ'];
-        } else if (kw === 'ナシ' || kw === 'なし') {
-          searchQueriesToTry = ['梨 苗木', '梨 花', 'ナシ 苗'];
         } else {
           searchQueriesToTry = [`${kw} 花`, kw];
         }
@@ -189,6 +233,42 @@ export async function GET(request: NextRequest) {
   const fallbackItems: RakutenItem[] = [];
   keywords.forEach((kw) => {
     const isClematis = kw.includes('クレマチス');
+    const isFood = isFruitOrFoodKeyword(kw);
+    const mallBase = FRUIT_FOOD_QUERY_MAP[kw]?.[0] || kw;
+
+    if (isFood) {
+      fallbackItems.push(
+        {
+          itemName: `【産地直送・旬の味覚】こだわり${kw} 食べ比べ・ギフトセット`,
+          itemPrice: 3680,
+          itemUrl: `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(mallBase)}/`,
+          shopName: '旬のフルーツ・グルメ楽天市場店',
+          reviewAverage: 4.9,
+          reviewCount: 184,
+          categoryKeyword: kw,
+        },
+        {
+          itemName: `【フレッシュ厳選】瑞々しい国産・こだわり${kw} お取り寄せパック`,
+          itemPrice: 2980,
+          itemUrl: `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(FRUIT_FOOD_QUERY_MAP[kw]?.[1] || mallBase)}/`,
+          shopName: 'マルシェ・ボタニカ楽天市場店',
+          reviewAverage: 4.8,
+          reviewCount: 112,
+          categoryKeyword: kw,
+        },
+        {
+          itemName: `【スイーツ＆贈り物】${kw}を贅沢に使ったご褒美グルメギフト`,
+          itemPrice: 3240,
+          itemUrl: `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(kw + ' スイーツ ギフト')}/`,
+          shopName: 'フルール・マルシェ楽天市場店',
+          reviewAverage: 4.9,
+          reviewCount: 196,
+          categoryKeyword: kw,
+        }
+      );
+      return;
+    }
+
     fallbackItems.push(
       {
         itemName: isClematis
@@ -231,6 +311,6 @@ export async function GET(request: NextRequest) {
     keywords,
     message: appId ? '楽天APIから商品を取得中または代替表示' : '楽天APIキー設定で楽天市場の商品がリアルタイム反映されます',
     items: fallbackItems,
-    rakutenSearchUrl: `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(primaryKeyword)}/`,
+    rakutenSearchUrl: `https://search.rakuten.co.jp/search/mall/${encodeURIComponent(FRUIT_FOOD_QUERY_MAP[primaryKeyword]?.[0] || primaryKeyword)}/`,
   });
 }

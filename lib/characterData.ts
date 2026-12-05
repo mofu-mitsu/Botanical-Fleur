@@ -3612,7 +3612,7 @@ export const CHARACTERS_MAP: Record<string, CharacterProfile[]> = {
       "month": 6,
       "day": 21,
       "flowerName": "ヤマモモ",
-      "mbti": "ENFJ",
+      "mbti": "ENFP",
       "socionics": "EIE",
       "enneagram": "4w3",
       "motif": "クマ",
