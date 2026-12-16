@@ -3957,38 +3957,32 @@ export const SPECIAL_FLOWERS: Record<string, FlowerData> = {
   },
   "8-16": {
     "id": "8-16",
-    "name": "デュランタ（台湾連翹）",
-    "reading": "でゅらんた",
-    "scientificName": "Duranta erecta",
+    "name": "ペチュニア",
+    "reading": "ぺちゅにあ",
+    "scientificName": "Petunia × hybrida",
     "month": 8,
     "day": 16,
     "meanings": [
-      "あなたを見守る",
-      "独りよがり",
-      "歓迎"
+      "あなたと一緒なら心がやわらぐ",
+      "心のやすらぎ"
     ],
-    "description": "爽やかな紫青色の小花が房状に垂れ下がって咲き、初夏から秋の風に揺れる優美な花。「宝塚」という品種が特に有名で、見る人を優しく見守るように咲き誇ります。",
+    "description": "夏の花壇や鉢を色鮮やかに彩るナス科の草花。ラッパ形の花を次々と咲かせ、華やかな姿で心にやすらぎを届けます。",
     "category": "花",
-    "svgType": "wisteria",
-    "flowerColor": "#8b5cf6",
-    "secondaryColor": "#a78bfa",
-    "bgGradient": "from-violet-500/15 via-purple-400/10 to-teal-500/10",
+    "svgType": "petunia",
+    "flowerColor": "#f43f5e",
+    "secondaryColor": "#fda4af",
+    "bgGradient": "from-rose-400/15 via-emerald-400/10 to-amber-300/10",
     "subFlowers": [
       {
         "name": "パキスタキス（ウコンサンゴ・パキスタキス・ルテア）",
         "meanings": ["美しい娘", "愛嬌", "光明"],
         "note": "8月16日のもう一つの誕生花。重なり合う鮮やかな黄色の苞葉から純白の小花が飛び出すトロピカルフラワー"
-      },
-      {
-        "name": "ペチュニア",
-        "meanings": ["あなたと一緒なら心がやわらぐ", "心のやすらぎ"],
-        "note": "8月16日の伝統的な誕生花。夏の花壇を色鮮やかに覆う人気のナス科草花"
       }
     ],
     "triviaList": [
-      "花びらの縁が白い覆輪になる「タカラヅカ」という品種は、優雅なタカラジェンヌの袴姿に似ていることから命名されました。",
-      "花が終わると小さなオレンジ色の丸い実を鈴なりにつけ、花と実の両方を楽しめます。",
-      "イタリアの植物学者カストーレ・デュランテの名に敬意を表して命名されました。"
+      "ペチュニアは南アメリカ原産のナス科の植物で、花壇や寄せ植えに広く親しまれています。",
+      "花色や模様が豊富で、春から秋にかけて次々と花を咲かせます。",
+      "サフィニアは、ペチュニアをもとに改良された園芸品種です。"
     ],
     "rarity": "Normal"
   },
