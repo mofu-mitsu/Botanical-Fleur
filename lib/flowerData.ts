@@ -148,23 +148,27 @@ export const SPECIAL_FLOWERS: Record<string, FlowerData> = {
   },
   "10-20": {
       "id": "10-20",
-      "name": "アサ（麻・ヘンプ）",
-      "reading": "あさ",
-      "scientificName": "Cannabis sativa",
+      "name": "アマ（亜麻・リネン）",
+      "reading": "あま",
+      "scientificName": "Linum usitatissimum",
       "month": 10,
       "day": 20,
       "meanings": [
-          "運命",
-          "感謝",
-          "健やか",
-          "結果"
+          "あなたの親切に感謝します",
+          "あなたの恵みに感謝",
+          "普遍の愛"
       ],
-      "description": "日本の伝統的な神事や繊維文化を数千年にわたり支えてきた神聖な植物。ぐんぐん真っ直ぐに育つ生命力の象徴です。",
+      "description": "澄んだ青色の五弁花を次々と咲かせるアマ科の一年草。茎の繊維はリネンに、種子は亜麻仁油になり、花・茎・種のすべてが役立つ、人類最古の繊維植物の一つです。",
       "category": "伝統繊維作物",
-      "svgType": "hemp",
-      "flowerColor": "#15803d",
-      "secondaryColor": "#86efac",
-      "bgGradient": "from-emerald-600/15 via-green-400/10 to-teal-500/10"
+      "svgType": "forget_me_not",
+      "flowerColor": "#3b82f6",
+      "secondaryColor": "#93c5fd",
+      "bgGradient": "from-blue-500/15 via-sky-300/10 to-emerald-500/10",
+      "triviaList": [
+          "開花期は4〜7月で、朝に咲いて午後には散る一日花ですが、次々に蕾が開くため畑一面が青く染まります。",
+          "日本で「麻」と表示できる繊維は、亜麻のリネンと苧麻のラミーの2種類です。",
+          "明るい薄茶色を指す「亜麻色」は、亜麻の繊維から紡いだ糸の色に由来します。日本では主に北海道で栽培されています。"
+      ]
   },
     "9-14": {
     "id": "9-14",
