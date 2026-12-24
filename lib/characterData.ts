@@ -1444,7 +1444,7 @@ export const CHARACTERS_MAP: Record<string, CharacterProfile[]> = {
       "name": "あつし",
       "month": 12,
       "day": 23,
-      "flowerName": "シネラリア",
+      "flowerName": "サトイモ",
       "mbti": "ESFP",
       "socionics": "SEE",
       "enneagram": "9w8",
@@ -1453,7 +1453,7 @@ export const CHARACTERS_MAP: Record<string, CharacterProfile[]> = {
       "themeColor": "#6366f1",
       "accentColor": "#a5b4fc",
       "imageFileName": "atsushi.png",
-      "comment": "やあ！12月23日、ボクと同じ誕生日だね！シネラリアの花言葉は『快活』と『いつも愉快』！暗い夜空なら自らピカッと星になって輝いちゃえば万事ハッピーだよ！"
+      "comment": "やあ！12月23日、ボクと同じ誕生日だね！サトイモの花言葉は『繁栄』と『愛嬌』！親芋の周りに子芋・孫芋がどんどん増えるみたいに、キミの周りにも楽しいことがいっぱい増えますように！暗い夜空なら自らピカッと星になって輝いちゃえば万事ハッピーだよ！"
     }
   ],
   "12-30": [
