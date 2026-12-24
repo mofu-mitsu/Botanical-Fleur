@@ -2117,7 +2117,9 @@ export const SPECIAL_FLOWERS: Record<string, FlowerData> = {
       "親芋の周りに子芋、さらに孫芋が増えていくことから「子孫繁栄」の象徴とされ、お月見の供物やお正月のおせちに使われます。",
       "大きな葉の表面は水をはじく性質があり、雨粒が丸い玉になって転がる様子は「里芋の葉の露」として親しまれてきました。",
       "スパティフィラムやモンステラと同じサトイモ科の植物です。花は仏炎苞に包まれた穂状で、めったに咲かないことでも知られています。"
-    ]
+    ],
+    "isGachaSpecial": true,
+    "rarity": "SSR"
   },
   "12-30": {
   "id": "12-30",
@@ -9762,28 +9764,6 @@ export const GACHA_SPECIAL_FLOWERS: FlowerData[] = [
     "flowerColor": "#16a34a",
     "secondaryColor": "#ffffff",
     "bgGradient": "from-emerald-500/20 via-teal-200/15 to-green-300/10",
-    "isGachaSpecial": true,
-    "rarity": "SSR ガチャ限定"
-  },
-  {
-    "id": "gacha-taro",
-    "name": "サトイモ（里芋）",
-    "reading": "さといも",
-    "scientificName": "Colocasia esculenta",
-    "month": 0,
-    "day": 0,
-    "meanings": [
-      "繁栄",
-      "親孝行",
-      "子孫繁栄",
-      "愛嬌"
-    ],
-    "description": "雨粒をキラキラ弾く大きな蓮のような葉と、親芋の周りにたくさんの子芋・孫芋が実る姿から、子孫繁栄と家族円満の象徴としてお月見やお祝い事に欠かせません。",
-    "category": "野菜・伝統芋",
-    "svgType": "taro",
-    "flowerColor": "#78350f",
-    "secondaryColor": "#15803d",
-    "bgGradient": "from-emerald-600/20 via-amber-300/15 to-teal-400/10",
     "isGachaSpecial": true,
     "rarity": "SSR ガチャ限定"
   },

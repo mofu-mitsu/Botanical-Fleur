@@ -197,12 +197,12 @@ export const FlowerGacha: React.FC<FlowerGachaProps> = ({ onSelectFlower }) => {
                           setIsOpen(false);
                         }}
                         className={`flex-1 py-3 px-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-md cursor-pointer ${
-                          resultFlower.isGachaSpecial || resultFlower.month === 0
+                          resultFlower.month === 0
                             ? 'bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white shadow-amber-500/25'
                             : 'bg-emerald-700 hover:bg-emerald-800 text-white shadow-emerald-700/20'
                         }`}
                       >
-                        {resultFlower.isGachaSpecial || resultFlower.month === 0 ? (
+                        {resultFlower.month === 0 ? (
                           <>
                             <Sparkles className="w-4 h-4 text-amber-200" />
                             <span>✨ ガチャ限定の花を詳しく鑑賞する</span>
